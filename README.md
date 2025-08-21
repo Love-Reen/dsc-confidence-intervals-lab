@@ -54,9 +54,15 @@ Calculate the mean for the population and visualize the distribution. Also, desc
 ```python
 
 # Convert the population into a pandas dataframe pop_ages
-pop_ages = None
+pop_ages = pd.DataFrame(population_ages, columns=["age"])
 
 # Calculate and print descriptive statistics for pop_ages
+
+stats_summary = pop_ages.describe()
+print(stats_summary)
+
+# Print mean separately
+print("The mean of population is:", pop_ages["age"].mean())
 
 # The mean of population is: 42.985332
 
@@ -69,11 +75,22 @@ pop_ages = None
 # 75%	54.000000
 # max	84.000000
 
+
 ```
 
 
 ```python
 # Draw a histogram for pop ages
+plt.figure(figsize=(10,5))
+plt.hist(pop_ages["age"], bins=50, color="skyblue", edgecolor="black", alpha=0.7)
+plt.axvline(pop_ages["age"].mean(), color="red", linestyle="--", linewidth=2, label=f"Mean = {pop_ages['age'].mean():.2f}")
+plt.title("Histogram of Population Ages")
+plt.xlabel("Age")
+plt.ylabel("Frequency")
+plt.legend()
+plt.show()
+
+
 ```
 
 Let's take a random sample of size 500 from this distribution and calculate the sample mean and standard deviation. Also, work out the difference between the population and sample mean. 
@@ -84,15 +101,17 @@ np.random.seed(15)
 
 # Take random sample of size 500
 sample_size = 500
-sample = None
+sample = np.random.choice(population_ages, sample_size, replace=False)
 
 # Calculate sample mean and standard deviation
-sample_mean = None
-sample_std = None
+sample_mean = sample.mean()
+sample_std = sample.std(ddof=1)   # ddof=1 for sample std
 
-#print ("Sample mean:", sample_mean)
-#print ("Sample std.:", sample_std)
-#print ("Difference between means:", population_ages.mean() - sample_mean)
+# Print results
+print("Sample mean:", sample_mean)
+print("Sample std.:", sample_std)
+print("Difference between means:", population_ages.mean() - sample_mean)
+
 
 # Sample mean: 43.49 
 # Sample std.: 12.98529552994463
