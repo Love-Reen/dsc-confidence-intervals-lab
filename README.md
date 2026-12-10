@@ -7,7 +7,7 @@ A simulation that shows what a 95% confidence interval really means. A populatio
 ## What the notebook shows
 
 1. **Central limit theorem in action.** The population ages are bimodal, but the means of 100 samples (n = 500 each) form a roughly normal distribution centred on the true mean (43.0).
-2. **Building an interval.** A `conf_interval()` function computes the z-critical value (1.96), the margin of error (z·σ/√n) and the 95% interval. For one sample of 500 the interval is (42.2, 44.5), which contains the true mean of 42.99.
+2. **Building an interval.** A `conf_interval()` function computes the z-critical value (1.96), the margin of error (z·σ/√n) and the 95% interval. For one sample of 500 the interval is (42.4, 44.7), which contains the true mean of 42.99.
 3. **Coverage.**
    - Across 25 samples of 1,000, **24 of 25** intervals contain the true mean (chart above).
    - Across **2,000 simulations**, coverage is **94.7%**, matching the 95% the method promises.
